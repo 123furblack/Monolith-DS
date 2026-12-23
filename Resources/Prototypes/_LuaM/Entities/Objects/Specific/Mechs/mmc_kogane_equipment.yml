@@ -1,10 +1,10 @@
 # Original equipment variants for the MMC IL-04 Kogane industrial exosuit.
-# Inherit the stock mechanics; only the appearance and identity are customized.
+# Enhanced industrial variants, preserving the stock mining and grabbing systems.
 - type: entity
   id: LuaMMechMMCKoganeDrill
   parent: WeaponMechMeleeDrill
   name: MMC D-04 "Kogane" industrial drill
-  description: A compact interchangeable mining drill manufactured for the Kogane exosuit. Its shielded graphite motor housing, copper protective panels and tungsten cutting head are built for industrial rock extraction.
+  description: A compact interchangeable mining drill manufactured for the Kogane exosuit. Its shielded graphite motor housing, copper protective panels and tungsten cutting head are built for high-output industrial rock extraction.
   suffix: Mech Equipment, Industrial
   components:
   - type: Sprite
@@ -15,12 +15,19 @@
   - type: Icon
     sprite: _LuaM/Objects/Specific/Mech/kogane_equipment.rsi
     state: drill
+  - type: MeleeWeapon
+    attackRate: 4.5
+    damage:
+      groups:
+        Brute: 18
+      types:
+        Structural: 300
 
 - type: entity
   id: LuaMMechMMCKoganeGrabber
   parent: MechEquipmentGrabberSmall
   name: MMC G-04 "Kogane" hydraulic clamp
-  description: A lightweight industrial cargo manipulator developed for the Kogane exosuit. Its paired hydraulic pistons operate replaceable gripping jaws for handling tools and cargo in confined spaces.
+  description: A lightweight industrial cargo manipulator developed for the Kogane exosuit. Its paired hydraulic pistons operate replaceable gripping jaws and a reinforced cargo reservoir for rapid handling of tools and cargo in confined spaces.
   suffix: Mech Equipment, Industrial
   components:
   - type: Sprite
@@ -31,3 +38,7 @@
   - type: Icon
     sprite: _LuaM/Objects/Specific/Mech/kogane_equipment.rsi
     state: grabber
+  - type: MechGrabber
+    maxContents: 10
+    grabDelay: 1.5
+    grabEnergyDelta: -12
