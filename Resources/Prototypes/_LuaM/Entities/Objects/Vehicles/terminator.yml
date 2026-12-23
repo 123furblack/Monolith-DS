@@ -185,10 +185,10 @@
     visualState: launcher
     ammoType: TerminatorRocket
     muzzleOffsets:
-      South: 25, -12
-      North: -25, 12
-      East: 12, 25
-      West: -12, -25
+      South: 25, -7
+      North: -25, 7
+      East: 7, 25
+      West: -7, -25
   - type: Gun
     fireRate: 0.5
     projectileSpeed: 18
