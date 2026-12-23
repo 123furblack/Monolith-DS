@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art created for the Monolith-DS MMC IL-04 Kogane mod.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "kogane",
+      "directions": 4
+    },
+    {
+      "name": "kogane-open",
+      "directions": 4
+    },
+    {
+      "name": "kogane-broken",
+      "directions": 4
+    },
+    {
+      "name": "legs",
+      "directions": 4
+    },
+    {
+      "name": "legs-walk",
+      "directions": 4,
+      "delays": [
+        [
+          0.13,
+          0.12,
+          0.13,
+          0.12
+        ],
+        [
+          0.13,
+          0.12,
+          0.13,
+          0.12
+        ],
+        [
+          0.13,
+          0.12,
+          0.13,
+          0.12
+        ],
+        [
+          0.13,
+          0.12,
+          0.13,
+          0.12
+        ]
+      ]
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "flatpack"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+# Original lightweight MMC industrial exosuit.
+# Uses built-in Mech, IndustrialMech and SpriteMovement systems.
+- type: entity
+  id: LuaMMechMMCKoganeChassis
+  parent: MechRipley2
+  name: MMC IL-04 "Kogane"
+  description: A compact pressurized industrial exosuit manufactured by the Mieyo Manufacturing Concern. Optimized for mining, cargo handling and maintenance in cramped stations and ship corridors.
+  suffix: Unpowered, Empty
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
+    layers:
+    - map: [ "movement" ]
+      state: legs
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: kogane
+    - map: [ "enum.PaperLabelVisuals.Layer" ]
+      sprite: Structures/Storage/Crates/labels.rsi
+      state: paper
+      visible: false
+  - type: Icon
+    sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
+    state: icon
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: legs-walk
+    noMovementLayers:
+      movement:
+        state: legs
+  - type: Mech
+    baseState: kogane
+    openState: kogane-open
+    brokenState: kogane-broken
+    maxIntegrity: 300
+    maxEquipmentAmount: 2
+    mechToPilotDamageMultiplier: 0.3
+    airtight: true
+    entryDelay: 2
+    exitDelay: 2
+    equipmentWhitelist:
+      tags:
+      - IndustrialMech
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.4
+    baseSprintSpeed: 3.8
+    baseWeightlessModifier: 5
+  - type: CanMoveInAir
+  - type: MovementAlwaysTouching
+  - type: Damageable
+    damageModifierSet: MechArmorIndustrial
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 550
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MeleeWeapon
+    hidden: true
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 14
+  - type: Repairable
+    fuelCost: 15
+    doAfterDelay: 6
+  - type: PointLight
+    enabled: false
+    radius: 6
+    energy: 2.5
+  - type: RadarBlip
+    radarColor: "#fca503"
+    scale: 1.25
+    requireNoGrid: true
+    shape: square
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - CivilianMechBounty
+  - type: StaticPrice
+    price: 1800
+
+# Ready-to-use model. Both tools share the ordinary mech equipment controls.
+- type: entity
+  id: LuaMMechMMCKogane
+  parent: LuaMMechMMCKoganeChassis
+  suffix: Battery, Equipped
+  components:
+  - type: ContainerFill
+    containers:
+      mech-battery-slot:
+      - PowerCellHigh
+  - type: Mech
+    startingEquipment:
+    - MechEquipmentGrabberSmall
+    - WeaponMechMeleeDrill
+  - type: StaticPrice
+    price: 2400
+
+# MMC corporate supply item. Put it on a free floor tile and use a multitool.
+- type: entity
+  id: LuaMMechMMCKoganeFlatpack
+  parent: BaseFlatpack
+  name: MMC IL-04 "Kogane" flatpack
+  description: A sealed transport case containing a fully equipped Kogane exosuit, a high-capacity power cell, hydraulic clamp and mining drill. Unpack it on a free floor tile with a multitool.
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Flatpack
+    entity: LuaMMechMMCKogane
+  - type: Sprite
+    sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
+    layers:
+    - state: flatpack
+  - type: Icon
+    sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
+    state: flatpack
+  - type: StaticPrice
+    price: 2400

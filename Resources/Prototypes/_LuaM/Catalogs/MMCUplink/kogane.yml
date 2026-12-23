@@ -1,0 +1,14 @@
+# Corporate supply is visible only in an MMC uplink.
+- type: listing
+  id: LuaMMMCMechKoganeSupply
+  productEntity: LuaMMechMMCKoganeFlatpack
+  cost:
+    MMCIndustrialCredit: 80
+  categories:
+  - UplinkMmcCorporateSuppliesFlatpacks
+  - UplinkMmcTools
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - MMCUplink
