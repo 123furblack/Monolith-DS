@@ -45,6 +45,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         SubscribeLocalEvent<VehicleTurretComponent, LuaMGetShootOriginEvent>(OnTurretShootOrigin);
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
         SubscribeLocalEvent<HardpointItemComponent, LuaMGetMuzzleFlashOriginEvent>(OnMuzzleFlashOrigin);
+        SubscribeLocalEvent<VehicleMuzzleSequenceComponent, GunShotEvent>(OnMuzzleSequenceShot);
         SubscribeLocalEvent<VehicleTurretComponent, VehicleSwitchWeaponActionEvent>(OnSwitchWeapon);
         SubscribeLocalEvent<VehicleTurretComponent, EntParentChangedMessage>(OnParentChanged);
     }
@@ -223,6 +224,14 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     {
         var pivot = GetTurretPivot(ent);
         var local = GetLocalRotation(ent.Comp, Transform(ent));
+        // Sequence coordinates are in the turret's own south-facing frame.
+        // Rotating the same positions with the turret also handles diagonals.
+        if (TryComp<VehicleMuzzleSequenceComponent>(weapon, out var sequence) && sequence.Offsets.Count > 0)
+        {
+            var px = sequence.Offsets[sequence.NextIndex % sequence.Offsets.Count];
+            return pivot + local.RotateVec(px / PixelsPerMeter);
+        }
+
         if (TryComp<HardpointItemComponent>(weapon, out var item) && item.MuzzleOffsets.Count > 0)
         {
             var dir = GetSpriteDirection(GetHullScreenRotation(ent) + local);
@@ -231,6 +240,15 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         }
 
         return pivot + local.ToWorldVec() * ent.Comp.MuzzleLength;
+    }
+
+    private void OnMuzzleSequenceShot(Entity<VehicleMuzzleSequenceComponent> ent, ref GunShotEvent args)
+    {
+        if (args.Ammo.Count == 0 || ent.Comp.Offsets.Count == 0)
+            return;
+
+        ent.Comp.NextIndex = (ent.Comp.NextIndex + args.Ammo.Count) % ent.Comp.Offsets.Count;
+        Dirty(ent);
     }
 
     private EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon)

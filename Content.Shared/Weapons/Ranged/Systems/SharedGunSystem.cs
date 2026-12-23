@@ -1,6 +1,8 @@
 using Content.Shared.Silicons.Borgs.Components; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared._LuaM.Weapons;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
@@ -464,6 +466,11 @@ public abstract partial class SharedGunSystem : EntitySystem
         var lastFire = gun.NextFire;
         var catchupTime = curTime - gun.NextFire;
         var shots = (int) Math.Max(Math.Floor(catchupTime.TotalSeconds / fireRate.TotalSeconds), 1);
+        // A firing attempt has one origin. For sequential muzzles, consume at
+        // most one round per attempt so catch-up cannot collapse multiple
+        // rounds onto one barrel. Preserve the remaining cooldown debt.
+        if (TryComp<VehicleMuzzleSequenceComponent>(gunUid, out var sequence) && sequence.Offsets.Count > 1)
+            shots = 1;
         gun.NextFire += fireRate * shots;
 
         // NextFire has been touched regardless so need to dirty the gun.
@@ -839,7 +846,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (sprite == null)
             return;
 
-        var ev = new MuzzleFlashEvent(GetNetEntity(gun), sprite, worldAngle);
+        var ev = new MuzzleFlashEvent(GetNetEntity(gun), sprite, worldAngle, GetSequenceFlashOrigin(gun));
         CreateEffect(gun, ev, user);
     }
 
@@ -854,8 +861,20 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (muzzle == null)
             return;
 
-        var ev = new MuzzleFlashEvent(GetNetEntity(gun), muzzle, worldAngle);
+        var ev = new MuzzleFlashEvent(GetNetEntity(gun), muzzle, worldAngle, GetSequenceFlashOrigin(gun));
         CreateEffect(gun, ev, user);
+    }
+
+    // Snapshot the selected muzzle before GunShotEvent advances the cycle.
+    // The client must not infer the old muzzle from the new component state.
+    private NetCoordinates? GetSequenceFlashOrigin(EntityUid gun)
+    {
+        if (!TryComp<VehicleMuzzleSequenceComponent>(gun, out var sequence) || sequence.Offsets.Count == 0)
+            return null;
+
+        var ev = new LuaMGetMuzzleFlashOriginEvent();
+        RaiseLocalEvent(gun, ref ev);
+        return ev.Origin is { } origin ? GetNetCoordinates(origin) : null;
     }
 
     // Mono - rewritten

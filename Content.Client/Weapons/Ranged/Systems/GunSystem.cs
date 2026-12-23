@@ -388,7 +388,10 @@ public sealed partial class GunSystem : SharedGunSystem
 
         // LuaM-start
         var originEv = new LuaMGetMuzzleFlashOriginEvent();
-        RaiseLocalEvent(gunUid, ref originEv);
+        if (message.Origin is { } sequenceOrigin)
+            originEv.Origin = GetCoordinates(sequenceOrigin);
+        else
+            RaiseLocalEvent(gunUid, ref originEv);
         if (originEv.Origin is { } origin)
             coordinates = origin;
         // LuaM-end

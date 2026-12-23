@@ -146,7 +146,7 @@
       turret-launcher: !type:ContainerSlot
 
 # The existing vehicle system selects one logical weapon at a time.
-# The paired autocannon barrels are represented by one Gun component.
+# Each weapon uses one ammo pool, with alternating physical muzzle positions.
 - type: entity
   parent: LuaMHumveeCannon
   id: LuaMTerminatorCannon
@@ -165,6 +165,11 @@
       North: 0, 45
       East: 45, 0
       West: -45, 0
+  - type: VehicleMuzzleSequence
+    offsets:
+    # Left and right cannon (south-facing turret sprite, in pixels).
+    - -4.5, -45.5
+    - 4.5, -45.5
   - type: Gun
     fireRate: 7
   - type: BallisticAmmoProvider
@@ -189,6 +194,14 @@
       North: -25, 7
       East: 7, 25
       West: -7, -25
+  - type: VehicleMuzzleSequence
+    offsets:
+    # Outer left, outer right, inner left, inner right.
+    # Four rockets total: two from each pod.
+    - -24, -7
+    - 24, -7
+    - -16, -7
+    - 16, -7
   - type: Gun
     fireRate: 0.5
     projectileSpeed: 18

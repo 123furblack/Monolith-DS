@@ -1,3 +1,4 @@
+using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Weapons.Ranged.Events;
@@ -13,10 +14,14 @@ public sealed class MuzzleFlashEvent : EntityEventArgs
 
     public Angle Angle;
 
-    public MuzzleFlashEvent(NetEntity uid, string prototype, Angle angle)
+    // Optional authoritative origin for sequential vehicle muzzles.
+    public NetCoordinates? Origin;
+
+    public MuzzleFlashEvent(NetEntity uid, string prototype, Angle angle, NetCoordinates? origin = null)
     {
         Uid = uid;
         Prototype = prototype;
         Angle = angle;
+        Origin = origin;
     }
 }
