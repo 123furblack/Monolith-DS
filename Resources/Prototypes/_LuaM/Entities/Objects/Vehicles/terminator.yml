@@ -1,0 +1,210 @@
+# Original BMPT-inspired vehicle for Monolith-DS.
+# Uses the existing FV150 vehicle systems and the existing modular weapon system.
+- type: entity
+  parent: LuaMVehicleTank
+  id: LuaMVehicleTerminator
+  name: BMPT Terminator
+  description: A heavily armored support vehicle with twin autocannon barrels and a selectable rocket pod. The driver drives, the gunner operates the turret, and a third crew member can ride inside.
+  components:
+  - type: Sprite
+    drawdepth: OverMobs
+    sprite: _LuaM/Structures/Vehicles/Terminator/terminator.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+    - map: [ damaged ]
+      state: damaged_frame
+      visible: false
+    - map: [ wheels ]
+      state: wheels_1
+  - type: Icon
+    sprite: _LuaM/Structures/Vehicles/Terminator/icon.rsi
+    state: icon
+  - type: StrapSlots
+    offsets:
+    - -0.28, -0.65
+    - -0.28, 0.32
+    - 0.28, 0.32
+  - type: VehicleSeats
+    blockAllHands: true
+    gunnerSeat: 1
+    driverActions:
+    - ActionLuaMVehicleHorn
+    - ActionLuaMVehicleSpotlight
+    gunnerActions:
+    - ActionLuaMVehicleSwitchWeapon
+  - type: GridVehicleMover
+    maxSpeed: 7
+    maxReverseSpeed: 3.5
+  - type: VehicleIntegrity
+    maxIntegrity: 3000
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 6000
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ExplodeBehavior
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: HardpointSlots
+    family: Terminator
+    slots:
+    - id: turret
+      hardpointType: Turret
+      startingItem: LuaMTerminatorTurret
+      insertDelay: 3
+    - id: wheel
+      hardpointType: Wheel
+      startingItem: LuaMTerminatorTreads
+      insertDelay: 2
+  - type: VehicleTurret
+    sprite: _LuaM/Structures/Vehicles/Terminator/terminator.rsi
+    rotationSpeedDegrees: 110
+    muzzleLength: 1.15
+    pixelOffsets:
+      South: 0, 6
+      North: 0, -2
+      East: 1, 14
+      West: -1, 14
+  - type: VehicleInterior
+    sprite: _LuaM/Structures/Vehicles/Terminator/interior.rsi
+    state: interior
+    seatOffsets:
+      South:
+      - -9, -22
+      - -9, 11
+      - 9, 11
+      North:
+      - 8, 22
+      - 8, -11
+      - -10, -11
+      East:
+      - 22, 1
+      - -6, 5
+      - -23, 1
+      West:
+      - -23, 1
+      - 5, 5
+      - 22, 1
+  - type: StaticPrice
+    price: 90000
+
+- type: entity
+  parent: LuaMVehicleTerminator
+  id: LuaMVehicleTerminatorOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: LuaMHumveeHardpointBase
+  id: LuaMTerminatorTreads
+  name: Terminator treads
+  description: Reinforced treads for the Terminator support vehicle.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Terminator/hardpoints.rsi
+    state: treads
+  - type: HardpointItem
+    hardpointType: Wheel
+    family: Terminator
+
+- type: entity
+  parent: LuaMHumveeHardpointBase
+  id: LuaMTerminatorTurret
+  name: Terminator weapon station
+  description: A modular remote weapon station designed for the Terminator.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Terminator/hardpoints.rsi
+    state: turret
+  - type: HardpointItem
+    hardpointType: Turret
+    family: Terminator
+    visualState: turret
+  - type: HardpointSlots
+    family: Terminator
+    slots:
+    - id: turret-cannon
+      hardpointType: Cannon
+      startingItem: LuaMTerminatorCannon
+      insertDelay: 3
+    - id: turret-launcher
+      hardpointType: Launcher
+      startingItem: LuaMTerminatorLauncher
+      insertDelay: 3
+  - type: ContainerContainer
+    containers:
+      turret-cannon: !type:ContainerSlot
+      turret-launcher: !type:ContainerSlot
+
+# The existing vehicle system selects one logical weapon at a time.
+# The paired autocannon barrels are represented by one Gun component.
+- type: entity
+  parent: LuaMHumveeCannon
+  id: LuaMTerminatorCannon
+  name: Terminator twin autocannon
+  description: A paired autocannon module. Uses standard vehicle cannon ammunition.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Terminator/hardpoints.rsi
+    state: cannons
+  - type: HardpointItem
+    hardpointType: Cannon
+    family: Terminator
+    visualState: cannons
+    muzzleOffsets:
+      South: 0, -35
+      North: 0, 35
+      East: 36, 2
+      West: -36, 2
+  - type: Gun
+    fireRate: 7
+  - type: BallisticAmmoProvider
+    capacity: 400
+
+- type: entity
+  parent: LuaMHumveeLauncher
+  id: LuaMTerminatorLauncher
+  name: Terminator rocket pod
+  description: A support rocket pod for the Terminator. Use the turret weapon action to switch to it.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Terminator/hardpoints.rsi
+    state: launcher
+  - type: HardpointItem
+    hardpointType: Launcher
+    family: Terminator
+    visualState: launcher
+    ammoType: TerminatorRocket
+    muzzleOffsets:
+      South: 24, -12
+      North: -24, 12
+      East: 18, -8
+      West: -18, -8
+  - type: Gun
+    fireRate: 0.5
+    projectileSpeed: 18
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/rpgfire.ogg
+  - type: BallisticAmmoProvider
+    proto: CartridgeRocket
+    capacity: 4
+
+- type: entity
+  parent: LuaMHumveeAmmoBoxBase
+  id: LuaMTerminatorAmmoBoxRocket
+  name: Terminator rocket crate
+  description: Spare support rockets for the Terminator. Use the crate on the vehicle to reload.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Terminator/hardpoints.rsi
+    state: ammo_rocket
+  - type: VehicleAmmoBox
+    ammoType: TerminatorRocket
+    amount: 4
+    loadSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
