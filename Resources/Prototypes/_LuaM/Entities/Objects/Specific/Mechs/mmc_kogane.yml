@@ -1,5 +1,5 @@
 # Original lightweight MMC industrial exosuit.
-# Uses built-in Mech, IndustrialMech and SpriteMovement systems.
+# Uses built-in Mech and IndustrialMech systems with static directional sprites.
 - type: entity
   id: LuaMMechMMCKoganeChassis
   parent: MechRipley2
@@ -12,8 +12,7 @@
     noRot: true
     sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
     layers:
-    - map: [ "movement" ]
-      state: legs
+    - state: legs
     - map: [ "enum.MechVisualLayers.Base" ]
       state: kogane
     - map: [ "enum.PaperLabelVisuals.Layer" ]
@@ -23,13 +22,6 @@
   - type: Icon
     sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
     state: icon
-  - type: SpriteMovement
-    movementLayers:
-      movement:
-        state: legs-walk
-    noMovementLayers:
-      movement:
-        state: legs
   - type: Mech
     baseState: kogane
     openState: kogane-open
