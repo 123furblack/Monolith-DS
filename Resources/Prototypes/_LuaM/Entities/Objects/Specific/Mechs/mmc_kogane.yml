@@ -12,7 +12,6 @@
     noRot: true
     sprite: _LuaM/Objects/Specific/Mech/kogane.rsi
     layers:
-    - state: legs
     - map: [ "enum.MechVisualLayers.Base" ]
       state: kogane
     - map: [ "enum.PaperLabelVisuals.Layer" ]
